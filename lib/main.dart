@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'feedback_form_page.dart'; // Pastikan file ini ada di folder lib
 
 void main() {
   runApp(const MyApp());
@@ -11,102 +10,143 @@ class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'Profil Pribadi',
+      title: 'Biodata Mahasiswa',
       theme: ThemeData(
-        primarySwatch: Colors.blue,
-        visualDensity: VisualDensity.adaptivePlatformDensity,
+        colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),
+        useMaterial3: true,
       ),
-      debugShowCheckedModeBanner: false,
-      home: const ProfilPribadiScreen(),
+      home: const BiodataPage(),
     );
   }
 }
 
-class ProfilPribadiScreen extends StatelessWidget {
-  const ProfilPribadiScreen({super.key});
+class BiodataPage extends StatelessWidget {
+  const BiodataPage({super.key});
+
+  void _simpanData() {
+    print('Tombol Simpan Berhasil di Klik!');
+  }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        title: const Text('Profil Pribadi App'),
-        centerTitle: true,
-      ),
-      body: SingleChildScrollView(
-        child: Center(
-          child: Padding(
-            padding: const EdgeInsets.all(24.0),
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.center,
-              crossAxisAlignment: CrossAxisAlignment.center,
-              children: <Widget>[
-                const SizedBox(height: 20),
-
-                // 🔹 Foto Profil
-                const CircleAvatar(
-                  radius: 80,
-                  backgroundImage: AssetImage('assets/images/foto_profil.jpg'),
-                  backgroundColor: Colors.grey,
-                ),
-                const SizedBox(height: 20),
-
-                // 🔹 Nama Lengkap
-                const Text(
-                  'Tri Sulistiawati',
-                  style: TextStyle(
-                    fontSize: 26,
-                    fontWeight: FontWeight.bold,
-                  ),
-                  textAlign: TextAlign.center,
-                ),
-                const SizedBox(height: 20),
-
-                // 🔹 Info Pribadi
-                _buildInfoRow(
-                  icon: Icons.cake,
-                  text:
-                      'Sungai Rengas, Jl. Muara Bungo–Jambi, Simpang Rantau Gedang, 21 Juni 2005',
-                ),
-                const SizedBox(height: 10),
-                _buildInfoRow(
-                  icon: Icons.gamepad,
-                  text: 'Membaca',
-                ),
-                const SizedBox(height: 25),
-
-                // 🔹 Deskripsi Singkat
-                const Text(
-                  '"Pelajar dan pengembang yang memiliki minat kuat pada teknologi, '
-                  'khususnya dalam pembuatan aplikasi mobile menggunakan Flutter."',
-                  style: TextStyle(
-                    fontSize: 16,
-                    color: Colors.black87,
-                    fontStyle: FontStyle.italic,
-                  ),
-                  textAlign: TextAlign.center,
-                ),
-                const SizedBox(height: 30),
-
-                // 🔹 Tombol ke Halaman Feedback
-                ElevatedButton.icon(
-                  icon: const Icon(Icons.feedback),
-                  label: const Text('Isi Feedback'),
-                  style: ElevatedButton.styleFrom(
-                    padding: const EdgeInsets.symmetric(
-                        horizontal: 30, vertical: 15),
-                    textStyle: const TextStyle(fontSize: 16),
-                  ),
-                  onPressed: () {
-                    Navigator.push(
-                      context,
-                      MaterialPageRoute(
-                        builder: (context) => const FeedbackFormPage(),
+      body: Container(
+        decoration: const BoxDecoration(
+          gradient: LinearGradient(
+            begin: Alignment.topLeft,
+            end: Alignment.bottomRight,
+            colors: [
+              Color(0xFF1A237E), // Biru tua
+              Color(0xFF4A148C), // Ungu
+            ],
+          ),
+        ),
+        child: SafeArea(
+          child: Center(
+            child: SingleChildScrollView(
+              padding: const EdgeInsets.all(24.0),
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Container(
+                    padding: const EdgeInsets.all(4),
+                    decoration: BoxDecoration(
+                      shape: BoxShape.circle,
+                      border: Border.all(color: Colors.white, width: 3),
+                    ),
+                    child: const CircleAvatar(
+                      radius: 60,
+                      backgroundColor: Colors.white,
+                      child: Icon(
+                        Icons.person,
+                        size: 80,
+                        color: Color(0xFF4A148C),
                       ),
-                    );
-                  },
-                ),
-                const SizedBox(height: 20),
-              ],
+                    ),
+                  ),
+                  const SizedBox(height: 40),
+
+                  Card(
+                    elevation: 8,
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(20),
+                    ),
+                    child: Container(
+                      padding: const EdgeInsets.all(24),
+                      width: double.infinity,
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Center(
+                            child: Text(
+                              'BIODATA MAHASISWA',
+                              style: TextStyle(
+                                fontSize: 20,
+                                fontWeight: FontWeight.bold,
+                                color: Colors.deepPurple[900],
+                                letterSpacing: 1.2,
+                              ),
+                            ),
+                          ),
+                          const SizedBox(height: 24),
+
+                          _buildInfoRow(
+                            icon: Icons.person_outline,
+                            label: 'Nama',
+                            value: ' Tri Sulistiawati',
+                          ),
+                          const SizedBox(height: 16),
+
+                          _buildInfoRow(
+                            icon: Icons.badge_outlined,
+                            label: 'NIM',
+                            value: '701230039',
+                          ),
+                          const SizedBox(height: 16),
+
+                          _buildInfoRow(
+                            icon: Icons.rocket_launch_outlined,
+                            label: 'Cita-cita',
+                            value: 'guru',
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                  const SizedBox(height: 32),
+
+                  ElevatedButton(
+                    onPressed: _simpanData,
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: Colors.white,
+                      foregroundColor: const Color(0xFF4A148C),
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 48,
+                        vertical: 16,
+                      ),
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(30),
+                      ),
+                      elevation: 5,
+                    ),
+                    child: const Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Icon(Icons.save, size: 24),
+                        SizedBox(width: 8),
+                        Text(
+                          'SIMPAN',
+                          style: TextStyle(
+                            fontSize: 16,
+                            fontWeight: FontWeight.bold,
+                            letterSpacing: 1.2,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
             ),
           ),
         ),
@@ -114,21 +154,38 @@ class ProfilPribadiScreen extends StatelessWidget {
     );
   }
 
-  // 🔹 Widget pembantu untuk menampilkan baris info
-  static Widget _buildInfoRow({
+  Widget _buildInfoRow({
     required IconData icon,
-    required String text,
+    required String label,
+    required String value,
   }) {
     return Row(
-      mainAxisAlignment: MainAxisAlignment.center,
+      crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Icon(icon, color: Colors.blue[700]),
-        const SizedBox(width: 10),
-        Flexible(
-          child: Text(
-            text,
-            style: const TextStyle(fontSize: 16),
-            textAlign: TextAlign.center,
+        Icon(icon, color: Colors.deepPurple[700], size: 24),
+        const SizedBox(width: 12),
+        Expanded(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                label,
+                style: TextStyle(
+                  fontSize: 12,
+                  color: Colors.grey[600],
+                  fontWeight: FontWeight.w500,
+                ),
+              ),
+              const SizedBox(height: 4),
+              Text(
+                value,
+                style: const TextStyle(
+                  fontSize: 16,
+                  fontWeight: FontWeight.w600,
+                  color: Colors.black87,
+                ),
+              ),
+            ],
           ),
         ),
       ],
